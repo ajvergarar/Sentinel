@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sentinel</string>
+
+    <!-- Login -->
+    <string name="login_brand">SENTINEL</string>
+    <string name="login_tagline">Clasificación de eventos de red para un SOC</string>
+    <string name="login_user">Usuario</string>
+    <string name="login_password">Contraseña</string>
+    <string name="login_button">Iniciar sesión</string>
+    <string name="session_expired">Tu sesión expiró (dura 10 minutos). Inicia sesión de nuevo.</string>
+    <string name="shortcut_label">Sentinel</string>
+    <string name="login_empty">Escribe tu usuario y contraseña.</string>
+    <string name="login_server_label">Servidor de Sentinel</string>
+    <string name="server_hint">http://10.0.2.2:5000</string>
+    <string name="error_generic">Ocurrió un error. Intenta de nuevo.</string>
+
+    <!-- Roles -->
+    <string name="role_admin">Administrador</string>
+    <string name="role_analyst">Analista</string>
+
+    <!-- Main -->
+    <string name="stat_open">Abiertos</string>
+    <string name="stat_mttd">MTTD</string>
+    <string name="stat_mttr">MTTR</string>
+    <string name="events_title">Eventos de red</string>
+    <string name="monitoring_on">Monitoreo activo</string>
+    <string name="monitoring_off">Monitoreo en pausa</string>
+    <string name="offline">Sin conexión</string>
+    <string name="empty_events">Aún no hay eventos. Espera a que Sentinel detecte tráfico.</string>
+    <string name="menu_settings">Ajustes</string>
+    <string name="menu_clear">Limpiar eventos</string>
+    <string name="menu_simulate">Simular tráfico</string>
+    <string name="menu_blocked">IPs bloqueadas</string>
+    <string name="menu_logout">Cerrar sesión</string>
+    <string name="clear_title">Limpiar eventos</string>
+    <string name="clear_message">Se borrarán todos los eventos del servidor. ¿Continuar?</string>
+    <string name="yes">Sí</string>
+    <string name="cancel">Cancelar</string>
+    <string name="save">Guardar</string>
+
+    <!-- Item -->
+    <string name="ip_flow">%1$s → %2$s</string>
+    <string name="status_open">Abierto</string>
+    <string name="status_resolved">Resuelto</string>
+    <string name="status_resolved_auto">Resuelto (auto)</string>
+    <string name="status_resolved_by">Resuelto por %1$s</string>
+
+    <!-- Detail -->
+    <string name="detail_title">Detalle del evento</string>
+    <string name="label_type">Tipo</string>
+    <string name="label_source">IP origen</string>
+    <string name="label_dest">IP destino</string>
+    <string name="label_port">Puerto</string>
+    <string name="label_occurred">Ocurrió</string>
+    <string name="label_detected">Detectado</string>
+    <string name="label_resolved">Resuelto</string>
+    <string name="label_mttd_event">Tiempo de detección</string>
+    <string name="label_mttr_event">Tiempo de respuesta</string>
+    <string name="label_description">Descripción</string>
+    <string name="not_available">N/A</string>
+    <string name="pending">Pendiente</string>
+    <string name="btn_resolve">Marcar como resuelto</string>
+
+    <!-- Blocked IPs -->
+    <string name="blocked_title">IPs bloqueadas</string>
+    <string name="blocked_empty">Todavía no hay IPs bloqueadas. Activa la respuesta automática en Ajustes.</string>
+    <string name="unblock_title">Desbloquear IP</string>
+    <string name="unblock_message">¿Desbloquear %1$s?</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ajustes</string>
+    <string name="account_label">Sesión iniciada como</string>
+    <string name="server_saved">Servidor guardado</string>
+    <string name="setting_monitoring">Monitoreo activo</string>
+    <string name="setting_interval">Actualizar la lista</string>
+    <string name="interval_2">Cada 2 segundos</string>
+    <string name="interval_5">Cada 5 segundos</string>
+    <string name="interval_10">Cada 10 segundos</string>
+    <string name="server_section">Configuración del servidor</string>
+    <string name="setting_auto_response">Respuesta automática (bloquea la IP y resuelve eventos críticos y altos)</string>
+    <string name="setting_firewall">Bloqueo real en el Firewall de Windows (el servidor debe correr como administrador)</string>
+    <string name="setting_simulator">Simulador de tráfico de ejemplo (apágalo para ver solo tráfico real)</string>
+    <string name="blocked_enforced">bloqueada en el firewall</string>
+    <string name="blocked_logged">solo registrada</string>
+    <string name="admin_only">Solo el administrador puede cambiar estas opciones.</string>
+</resources>

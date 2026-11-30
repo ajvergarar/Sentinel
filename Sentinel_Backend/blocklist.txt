@@ -1,0 +1,3 @@
+# Lista negra de IPs (una por línea). Si este equipo habla con alguna, Sentinel genera un evento MALWARE_C2.
+# Ejemplo para probar (cambia por la IP de otro equipo de tu red o de tu celular):
+# 192.168.20.50

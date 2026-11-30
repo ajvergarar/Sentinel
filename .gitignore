@@ -1,0 +1,19 @@
+# Android / Gradle
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+
+# Python (servidor)
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.db
+sensor.log
+server*.log

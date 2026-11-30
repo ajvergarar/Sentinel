@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentinel</title><link rel="icon" href="/static/logo.svg">
+<style>
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#F3F5F9;color:#1F2937}
+header{background:#1B2A4A;color:#fff;padding:28px 20px;text-align:center}
+header img{width:84px}header h1{margin:8px 0 2px;font-size:28px;letter-spacing:3px}header p{margin:0;color:#10B981}
+main{max-width:720px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #E1E5EC;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+code{background:#EEF1F6;padding:2px 6px;border-radius:5px}
+</style></head><body>
+<header><img src="/static/logo.svg" alt="Sentinel"><h1>SENTINEL</h1><p>Clasificación de eventos de red para un SOC</p></header>
+<main>
+<div class="card"><b>Estado del servidor:</b> <span id="st">comprobando...</span></div>
+<div class="card"><b>Usuarios de prueba</b><br>Administrador: <code>admin</code> / <code>admin123</code><br>Analista: <code>analista</code> / <code>analista123</code></div>
+<div class="card"><b>API</b><br><code>POST /api/login</code> · <code>GET /api/events</code> · <code>POST /api/events</code> · <code>POST /api/events/{id}/resolve</code> · <code>GET /api/stats</code> · <code>GET/PUT /api/settings</code> · <code>GET /api/blocked</code> · <code>GET /api/actions</code></div>
+</main>
+<script>fetch('/api/health').then(r=>r.json()).then(()=>st.textContent='en línea ✔').catch(()=>st.textContent='sin conexión')</script>
+</body></html>

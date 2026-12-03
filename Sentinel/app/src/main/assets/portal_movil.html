@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de ayuda Sentinel</title>
+<style>
+  :root { --navy:#1B2A4A; --teal:#10B981; --gris:#6B7280; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Roboto, Arial, sans-serif; background:#F3F4F6; color:#111827; }
+  header { background:var(--navy); color:#fff; padding:20px 16px; text-align:center; }
+  header h1 { margin:0; font-size:22px; letter-spacing:3px; }
+  header p { margin:6px 0 0; color:var(--teal); font-size:14px; }
+  main { padding:16px; }
+  .card { background:#fff; border-radius:12px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  h2 { margin:0 0 12px; font-size:17px; color:var(--navy); }
+  label { display:block; margin:12px 0 6px; font-size:14px; color:var(--gris); }
+  /* Controles táctiles: mínimo 48px de alto y 16px de letra (evita el zoom automático al enfocar) */
+  input[type=text], select { width:100%; min-height:48px; padding:10px 12px; font-size:16px;
+        border:1px solid #9CA3AF; border-radius:8px; background:#fff; }
+  .check { display:flex; align-items:center; min-height:48px; margin-top:8px; font-size:15px; }
+  .check input { width:24px; height:24px; margin-right:12px; accent-color:var(--navy); }
+  button { width:100%; min-height:48px; margin-top:14px; font-size:16px; font-weight:bold; color:#fff;
+        background:var(--navy); border:0; border-radius:8px; }
+  button:active { background:var(--teal); transform:scale(.98); }
+  #resultado { margin-top:14px; padding:12px; border-radius:8px; background:#ECFDF5; color:#065F46; display:none; font-size:15px; }
+  #resultado.error { background:#FEF2F2; color:#991B1B; }
+  a { color:var(--navy); }
+</style>
+</head>
+<body>
+<header>
+  <h1>SENTINEL</h1>
+  <p>Portal de ayuda al analista</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Reportar un incidente</h2>
+
+    <label for="nombre">Nombre del analista</label>
+    <input type="text" id="nombre" placeholder="Ej: Alvaro" autocomplete="off">
+
+    <label for="tipo">Tipo de evento</label>
+    <select id="tipo">
+      <option value="">Selecciona una opción</option>
+      <option>Escaneo de puertos</option>
+      <option>Fuerza bruta</option>
+      <option>Tráfico sospechoso</option>
+      <option>Falso positivo</option>
+    </select>
+
+    <div class="check">
+      <input type="checkbox" id="urgente">
+      <label for="urgente" style="margin:0">Marcar como urgente</label>
+    </div>
+
+    <button id="enviar" type="button">Enviar reporte</button>
+    <div id="resultado" role="status"></div>
+  </section>
+
+  <section class="card">
+    <h2>Preguntas frecuentes</h2>
+    <p><b>¿Qué es MTTD?</b><br>Tiempo medio de detección: cuánto tarda Sentinel en detectar un evento.</p>
+    <p><b>¿Qué es MTTR?</b><br>Tiempo medio de respuesta: cuánto tarda en resolverse.</p>
+    <p><b>¿Cuánto dura mi sesión?</b><br>10 minutos; después se pide iniciar sesión de nuevo.</p>
+    <p>Más información: <a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a></p>
+  </section>
+</main>
+
+<script>
+  var boton = document.getElementById('enviar');
+  var resultado = document.getElementById('resultado');
+  boton.addEventListener('click', function () {
+    var nombre = document.getElementById('nombre').value.trim();
+    var tipo = document.getElementById('tipo').value;
+    var urgente = document.getElementById('urgente').checked;
+    if (!nombre || !tipo) {
+      resultado.className = 'error';
+      resultado.textContent = 'Escribe tu nombre y selecciona el tipo de evento.';
+    } else {
+      resultado.className = '';
+      resultado.textContent = 'Reporte enviado: ' + tipo + (urgente ? ' (URGENTE)' : '') + ' — gracias, ' + nombre + '.';
+    }
+    resultado.style.display = 'block';
+    if (navigator.vibrate) { navigator.vibrate(40); }
+  });
+</script>
+</body>
+</html>

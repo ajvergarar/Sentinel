@@ -84,4 +84,14 @@
     <string name="blocked_enforced">bloqueada en el firewall</string>
     <string name="blocked_logged">solo registrada</string>
     <string name="admin_only">Solo el administrador puede cambiar estas opciones.</string>
+    <string name="portal_title">Portal Integrado</string>
+    <string name="portal_local">Local (assets)</string>
+    <string name="portal_external">Externa (HTTPS)</string>
+    <string name="portal_status_loading">Cargando…</string>
+    <string name="portal_status_ok">Página cargada</string>
+    <string name="portal_status_error">Error al cargar la página (revisa Logcat: LAB_WEBVIEW)</string>
+    <string name="help_section">Ayuda y portal web</string>
+    <string name="open_external_browser">Abrir en navegador externo</string>
+    <string name="open_portal">Abrir portal integrado</string>
+    <string name="no_browser">No se encontró un navegador en el dispositivo</string>
 </resources>

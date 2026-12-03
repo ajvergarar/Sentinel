@@ -9,6 +9,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
@@ -59,12 +63,15 @@ fun SettingsScreen(
     vm: SentinelViewModel,
     snackbar: SnackbarHostState,
     onBack: () -> Unit,
-    onLogout: () -> Unit
+    onLogout: () -> Unit,
+    onOpenPortal: () -> Unit
 ) {
     val isAdmin = PrefsManager.isAdmin
     val role = stringResource(if (isAdmin) R.string.role_admin else R.string.role_analyst)
     val serverSettings by vm.serverSettings.collectAsState()
     val serverSaved = stringResource(R.string.server_saved)
+    val context = LocalContext.current
+    val noBrowser = stringResource(R.string.no_browser)
 
     // Estado local de la pantalla, inicializado con lo guardado en SharedPreferences
     var monitoring by remember { mutableStateOf(PrefsManager.monitoringEnabled) }
@@ -130,6 +137,29 @@ fun SettingsScreen(
                         modifier = Modifier.padding(top = 8.dp)
                     ) {
                         Text(stringResource(R.string.save))
+                    }
+                }
+            }
+
+            // Ayuda y portal web: navegador externo (Intent) o WebView embebido
+            SentinelCard {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.help_section), color = TextSecondary, fontSize = 12.sp)
+                    Button(
+                        onClick = {
+                            try {
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse("https://owasp.org/www-project-top-ten/"))
+                                )
+                            } catch (e: ActivityNotFoundException) {
+                                vm.message(noBrowser)
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = Navy),
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text(stringResource(R.string.open_external_browser)) }
+                    OutlinedButton(onClick = onOpenPortal, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.open_portal))
                     }
                 }
             }

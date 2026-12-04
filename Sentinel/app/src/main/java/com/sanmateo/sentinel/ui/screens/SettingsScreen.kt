@@ -64,7 +64,8 @@ fun SettingsScreen(
     snackbar: SnackbarHostState,
     onBack: () -> Unit,
     onLogout: () -> Unit,
-    onOpenPortal: () -> Unit
+    onOpenPortal: () -> Unit,
+    onOpenWap: () -> Unit
 ) {
     val isAdmin = PrefsManager.isAdmin
     val role = stringResource(if (isAdmin) R.string.role_admin else R.string.role_analyst)
@@ -160,6 +161,9 @@ fun SettingsScreen(
                     ) { Text(stringResource(R.string.open_external_browser)) }
                     OutlinedButton(onClick = onOpenPortal, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.open_portal))
+                    }
+                    OutlinedButton(onClick = onOpenWap, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.open_wap))
                     }
                 }
             }

@@ -29,6 +29,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -49,6 +50,13 @@ private const val TAG = "LAB_WEBVIEW"
 /** Recurso local (carpeta assets) y URL externa HTTPS que alternan en el portal. */
 const val PORTAL_LOCAL_URL = "file:///android_asset/portal_movil.html"
 const val PORTAL_EXTERNAL_URL = "https://owasp.org/www-project-top-ten/"
+const val PORTAL_XHTML_URL = "file:///android_asset/flujo_xhtml.xhtml"
+
+private fun urlFor(mode: Int) = when (mode) {
+    1 -> PORTAL_EXTERNAL_URL
+    2 -> PORTAL_XHTML_URL
+    else -> PORTAL_LOCAL_URL
+}
 
 /**
  * Portal Integrado: un WebView incrustado en Compose con AndroidView.
@@ -59,7 +67,7 @@ const val PORTAL_EXTERNAL_URL = "https://owasp.org/www-project-top-ten/"
 @Composable
 fun PortalScreen(onBack: () -> Unit) {
     // Estado: qué página se muestra (sobrevive a rotar), la referencia al WebView y si puede retroceder
-    var showLocal by rememberSaveable { mutableStateOf(true) }
+    var mode by rememberSaveable { mutableIntStateOf(0) } // 0 = local, 1 = externa, 2 = XHTML-MP
     var webView by remember { mutableStateOf<WebView?>(null) }
     var canGoBack by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf("") }
@@ -98,13 +106,17 @@ fun PortalScreen(onBack: () -> Unit) {
         Column(Modifier.fillMaxSize().padding(padding)) {
             // Selector para alternar entre el recurso local y la URL externa
             Row(Modifier.fillMaxWidth().padding(8.dp)) {
-                PortalTab(stringResource(R.string.portal_local), showLocal, Modifier.weight(1f).padding(end = 4.dp)) {
-                    showLocal = true
-                    webView?.loadUrl(PORTAL_LOCAL_URL)
+                PortalTab(stringResource(R.string.portal_local), mode == 0, Modifier.weight(1f).padding(end = 2.dp)) {
+                    mode = 0
+                    webView?.loadUrl(urlFor(0))
                 }
-                PortalTab(stringResource(R.string.portal_external), !showLocal, Modifier.weight(1f).padding(start = 4.dp)) {
-                    showLocal = false
-                    webView?.loadUrl(PORTAL_EXTERNAL_URL)
+                PortalTab(stringResource(R.string.portal_external), mode == 1, Modifier.weight(1f).padding(horizontal = 2.dp)) {
+                    mode = 1
+                    webView?.loadUrl(urlFor(1))
+                }
+                PortalTab(stringResource(R.string.portal_xhtml), mode == 2, Modifier.weight(1f).padding(start = 2.dp)) {
+                    mode = 2
+                    webView?.loadUrl(urlFor(2))
                 }
             }
             if (status.isNotEmpty()) {
@@ -163,7 +175,7 @@ fun PortalScreen(onBack: () -> Unit) {
                                 )
                             }
                         }
-                        loadUrl(if (showLocal) PORTAL_LOCAL_URL else PORTAL_EXTERNAL_URL)
+                        loadUrl(urlFor(mode))
                         webView = this
                     }
                 }
@@ -177,9 +189,9 @@ fun PortalScreen(onBack: () -> Unit) {
 private fun PortalTab(text: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     if (selected) {
         Button(onClick = onClick, colors = ButtonDefaults.buttonColors(containerColor = Navy), modifier = modifier) {
-            Text(text)
+            Text(text, maxLines = 1, fontSize = 12.sp)
         }
     } else {
-        OutlinedButton(onClick = onClick, modifier = modifier) { Text(text) }
+        OutlinedButton(onClick = onClick, modifier = modifier) { Text(text, maxLines = 1, fontSize = 12.sp) }
     }
 }

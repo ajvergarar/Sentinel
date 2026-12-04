@@ -21,6 +21,7 @@ import com.sanmateo.sentinel.ui.screens.EventsScreen
 import com.sanmateo.sentinel.ui.screens.LoginScreen
 import com.sanmateo.sentinel.ui.screens.PortalScreen
 import com.sanmateo.sentinel.ui.screens.SettingsScreen
+import com.sanmateo.sentinel.ui.screens.WapSimulatorScreen
 import kotlinx.coroutines.delay
 
 /** Rutas de navegación de la app. */
@@ -31,6 +32,7 @@ object Routes {
     const val BLOCKED = "blocked"
     const val SETTINGS = "settings"
     const val PORTAL = "portal"
+    const val WAP = "wap"
     fun detail(id: Int) = "detail/$id"
 }
 
@@ -110,12 +112,17 @@ fun SentinelRoot(vm: SentinelViewModel) {
                     snackbar = snackbar,
                     onBack = { nav.popBackStack() },
                     onLogout = { logout(nav, vm) },
-                    onOpenPortal = { nav.navigate(Routes.PORTAL) }
+                    onOpenPortal = { nav.navigate(Routes.PORTAL) },
+                    onOpenWap = { nav.navigate(Routes.WAP) }
                 )
             }
 
             composable(Routes.PORTAL) {
                 PortalScreen(onBack = { nav.popBackStack() })
+            }
+
+            composable(Routes.WAP) {
+                WapSimulatorScreen(onBack = { nav.popBackStack() })
             }
         }
     }

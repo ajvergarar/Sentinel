@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wml PUBLIC "-//WAPFORUM//DTD WML 1.1//EN" "http://www.wapforum.org/DTD/wml_1.1.xml">
+<wml>
+  <card id="card1" title="Sentinel: Inicio">
+    <p>Monitor de eventos de red de Sentinel. Inicio de consulta.</p>
+    <do type="accept" label="Siguiente"><go href="#card2"/></do>
+  </card>
+  <card id="card2" title="Severidad">
+    <p>Selecciona la severidad a consultar: critica, alta, media o baja.</p>
+    <do type="accept" label="Siguiente"><go href="#card3"/></do>
+  </card>
+  <card id="card3" title="Resumen">
+    <p>Consulta lista. Se muestran los eventos abiertos y Sentinel bloquea la IP atacante.</p>
+    <do type="accept" label="Volver al inicio"><go href="#card1"/></do>
+  </card>
+</wml>

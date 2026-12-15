@@ -1,0 +1,94 @@
+/* Estilos móviles de Sentinel (Taller 3). Mismos colores que Theme.kt de la app Compose. */
+:root {
+  --color-primario: #1B2A4A;     /* Navy */
+  --color-secundario: #10B981;   /* Teal */
+  --color-fondo: #F3F5F9;        /* AppBackground */
+  --color-superficie: #FFFFFF;   /* surface */
+  --color-texto: #1F2937;        /* TextPrimary */
+  --color-texto-2: #6B7280;      /* TextSecondary */
+  --color-borde: #E1E5EC;        /* CardStroke */
+  --color-sobre-primario: #FFFFFF;
+}
+
+/* Tema oscuro: por preferencia del sistema o por el botón de la página */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --color-primario: #10B981; --color-secundario: #34D399;
+    --color-fondo: #121D35; --color-superficie: #1B2A4A;
+    --color-texto: #F3F5F9; --color-texto-2: #AEB7C7; --color-borde: #2C3E66;
+    --color-sobre-primario: #0B1426;
+  }
+}
+:root[data-tema="oscuro"] {
+  --color-primario: #10B981; --color-secundario: #34D399;
+  --color-fondo: #121D35; --color-superficie: #1B2A4A;
+  --color-texto: #F3F5F9; --color-texto-2: #AEB7C7; --color-borde: #2C3E66;
+  --color-sobre-primario: #0B1426;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body {
+  margin: 0; font-family: Roboto, Arial, sans-serif; line-height: 1.4;
+  background: var(--color-fondo); color: var(--color-texto);
+}
+
+/* Unidades relativas: rem, % y vw en lugar de píxeles fijos */
+header { background: #1B2A4A; color: #fff; padding: 1.25rem 4vw; text-align: center; }
+header h1 { margin: 0; font-size: 1.4rem; letter-spacing: .15rem; }
+header p { margin: .4rem 0 0; color: #10B981; font-size: .9rem; }
+main { padding: 4vw; max-width: 60rem; margin: 0 auto; }
+
+.barra { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.barra input[type="search"] { flex: 1 1 14rem; }
+.barra button { flex: 1 1 14rem; }
+input[type="search"] {
+  width: 100%; min-height: 48px; padding: .6rem .9rem; font-size: 1rem;
+  color: var(--color-texto); background: var(--color-superficie);
+  border: 1px solid var(--color-borde); border-radius: .6rem;
+}
+input[type="search"]:focus { outline: 2px solid var(--color-secundario); }
+
+/* Área táctil mínima de 48px en todos los botones */
+button {
+  min-height: 48px; min-width: 48px; padding: .6rem 1rem; font-size: 1rem; font-weight: 700;
+  border: 0; border-radius: .6rem; color: var(--color-sobre-primario); background: var(--color-primario);
+}
+button:active { transform: scale(.97); }
+button.secundario { background: var(--color-superficie); color: var(--color-texto); border: 1px solid var(--color-borde); }
+.acciones { margin-top: 1rem; display: flex; gap: .75rem; flex-wrap: wrap; }
+.acciones button { flex: 1 1 45%; }
+
+#contador, #vacio { color: var(--color-texto-2); font-size: .9rem; margin: .25rem 0 .75rem; }
+
+#lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.item {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: .9rem 1rem; border-radius: .75rem; background: var(--color-superficie);
+  border: 1px solid var(--color-borde); border-left: .35rem solid var(--color-secundario);
+}
+.item.sev-critico { border-left-color: #DC2626; }
+.item.sev-alto { border-left-color: #EA580C; }
+.item.sev-medio { border-left-color: #D97706; }
+.item.sev-bajo { border-left-color: #2563EB; }
+.item h2 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.item p { margin: 0; font-size: .9rem; color: var(--color-texto-2); }
+.item .etiqueta { font-size: .75rem; font-weight: 700; color: var(--color-texto-2); text-transform: uppercase; }
+.fav { width: 48px; height: 48px; padding: 0; font-size: 1.5rem; line-height: 1; background: transparent; color: var(--color-texto-2); border: 1px solid var(--color-borde); }
+.fav.activo { color: #F59E0B; border-color: #F59E0B; }
+
+#estado { margin-top: 1rem; font-size: .8rem; color: var(--color-texto-2); word-break: break-word; }
+
+/* @media 1: pantallas estrechas */
+@media (max-width: 380px) {
+  html { font-size: 90%; }
+  .acciones button { flex-basis: 100%; }
+  .item { flex-direction: column; align-items: flex-start; }
+  .fav { align-self: flex-end; }
+}
+
+/* @media 2: celular en horizontal -> encabezado compacto (las columnas se acomodan solas con auto-fit) */
+@media (orientation: landscape) and (max-height: 500px) {
+  header { padding: .5rem 4vw; }
+  header h1 { font-size: 1.1rem; }
+}

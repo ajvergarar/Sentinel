@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Catálogo Sentinel</title>
+<link rel="stylesheet" href="estilos_movil.css">
+</head>
+<body>
+<header>
+  <h1>SENTINEL</h1>
+  <p>Catálogo de eventos de red (Web 2.0)</p>
+</header>
+<main>
+  <div class="barra">
+    <input type="search" id="buscar" placeholder="Buscar evento, severidad o descripción…" aria-label="Buscar">
+    <button type="button" id="tema" class="secundario">Cambiar tema claro/oscuro</button>
+  </div>
+  <p id="contador"></p>
+  <ul id="lista"></ul>
+  <p id="vacio" hidden>No hay resultados para tu búsqueda.</p>
+  <div class="acciones">
+    <button type="button" id="sync">Sincronizar selección con la App</button>
+    <button type="button" id="limpiar" class="secundario">Quitar favoritos</button>
+  </div>
+  <p id="estado"></p>
+</main>
+<script>
+// Catálogo del proyecto: tipos de evento que clasifica Sentinel
+var ITEMS = [
+  { id: "portscan",  nombre: "Escaneo de puertos",         sev: "Medio",   desc: "Una IP prueba muchos puertos para descubrir servicios abiertos." },
+  { id: "brute",     nombre: "Fuerza bruta",               sev: "Alto",    desc: "Intentos repetidos de acceso a SSH, RDP, Telnet o FTP." },
+  { id: "c2",        nombre: "Comunicación con servidor C2", sev: "Crítico", desc: "Un equipo se comunica con una IP de comando y control conocida." },
+  { id: "ddos",      nombre: "Denegación de servicio",     sev: "Crítico", desc: "Inundación de paquetes SYN para saturar un servicio." },
+  { id: "exfil",     nombre: "Exfiltración de datos",      sev: "Alto",    desc: "Salida inusual de grandes volúmenes de datos hacia el exterior." },
+  { id: "normal",    nombre: "Tráfico normal",             sev: "Bajo",    desc: "Conexiones habituales que no representan amenaza." }
+];
+var CLAVE = "sentinel_favoritos";
+var t0 = Date.now();
+
+function puente() { return (window.AndroidBridge || null); }
+function aKotlin(tipo, valor) {
+  var p = puente();
+  if (p) { p.registrarEvento(tipo, String(valor)); } else { console.log("[sin puente]", tipo, valor); }
+}
+function leerFavoritos() {
+  try { return JSON.parse(localStorage.getItem(CLAVE) || "[]"); } catch (e) { return []; }
+}
+function guardarFavoritos(lista) { localStorage.setItem(CLAVE, JSON.stringify(lista)); }
+function claseSev(s) {
+  return "sev-" + s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+// Web 2.0: se reescribe solo la lista (DOM), sin recargar la página
+function pintar() {
+  var q = document.getElementById("buscar").value.trim().toLowerCase();
+  var favs = leerFavoritos();
+  var ul = document.getElementById("lista");
+  ul.innerHTML = "";
+  var visibles = ITEMS.filter(function (it) {
+    return (it.nombre + " " + it.sev + " " + it.desc).toLowerCase().indexOf(q) !== -1;
+  });
+  visibles.forEach(function (it) {
+    var esFav = favs.indexOf(it.id) !== -1;
+    var li = document.createElement("li");
+    li.className = "item " + claseSev(it.sev);
+    li.innerHTML = '<div><span class="etiqueta">' + it.sev + '</span><h2>' + it.nombre + '</h2><p>' + it.desc + '</p></div>';
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "fav" + (esFav ? " activo" : "");
+    b.textContent = esFav ? "★" : "☆";
+    b.setAttribute("aria-label", "Favorito: " + it.nombre);
+    b.onclick = function () { alternar(it); };
+    li.appendChild(b);
+    ul.appendChild(li);
+  });
+  document.getElementById("vacio").hidden = visibles.length !== 0;
+  document.getElementById("contador").textContent =
+    visibles.length + " de " + ITEMS.length + " eventos · Favoritos: " + favs.length;
+}
+
+function alternar(it) {
+  var favs = leerFavoritos();
+  var i = favs.indexOf(it.id);
+  if (i === -1) { favs.push(it.id); } else { favs.splice(i, 1); }
+  guardarFavoritos(favs);
+  aKotlin(i === -1 ? "favorito_agregado" : "favorito_quitado", it.nombre);
+  pintar();
+}
+
+var temporizador;
+document.getElementById("buscar").addEventListener("input", function () {
+  pintar(); // filtra al instante, sin recargar
+  var texto = this.value;
+  clearTimeout(temporizador);
+  temporizador = setTimeout(function () { aKotlin("busqueda", texto); }, 400);
+});
+
+document.getElementById("sync").onclick = function () {
+  var favs = leerFavoritos();
+  var nombres = ITEMS.filter(function (it) { return favs.indexOf(it.id) !== -1; })
+                     .map(function (it) { return it.nombre; });
+  var texto = nombres.length ? nombres.join(", ") : "(sin favoritos)";
+  var p = puente();
+  if (p) { p.notificarSeleccion(texto); } else { alert("Sin puente (abierto fuera de la app): " + texto); }
+};
+document.getElementById("limpiar").onclick = function () {
+  guardarFavoritos([]); aKotlin("favoritos_limpiados", "0"); pintar();
+};
+
+function aplicarTema(t) {
+  document.documentElement.setAttribute("data-tema", t);
+  try { localStorage.setItem("sentinel_tema", t); } catch (e) {}
+}
+document.getElementById("tema").onclick = function () {
+  var actual = document.documentElement.getAttribute("data-tema");
+  var oscuroSistema = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var esOscuro = actual ? actual === "oscuro" : oscuroSistema;
+  var nuevo = esOscuro ? "claro" : "oscuro";
+  aplicarTema(nuevo);
+  aKotlin("tema", nuevo);
+};
+
+// Inicio: restaura tema y favoritos guardados (persistencia en localStorage)
+try { var tg = localStorage.getItem("sentinel_tema"); if (tg) { document.documentElement.setAttribute("data-tema", tg); } } catch (e) {}
+pintar();
+var resumen = "carga=" + (Date.now() - t0) + " ms, favoritos guardados=" + JSON.stringify(leerFavoritos()) +
+              ", ancho=" + window.innerWidth + "px, orientacion=" + (window.innerWidth > window.innerHeight ? "horizontal" : "vertical");
+document.getElementById("estado").textContent = "Estado: " + resumen;
+if (puente()) { puente().registrarEstado(resumen); }
+</script>
+</body>
+</html>

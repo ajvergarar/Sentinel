@@ -7,7 +7,7 @@ DATABASE_URL = os.environ.get(
     "mysql+pymysql://root:@localhost:3306/sentinel?charset=utf8mb4",
 )
 SECRET_KEY = os.environ.get("SECRET_KEY", "sentinel-clave-secreta-cambiala")
-TOKEN_MAX_AGE = 60 * 11               # el login dura 10 minutos (+1 de margen); el sensor vuelve a entrar solo
+TOKEN_MAX_AGE = 60 * 60 * 24 * 365    # la sesión queda abierta (1 año)
 SIMULATOR_INTERVAL = int(os.environ.get("SIMULATOR_INTERVAL", "4"))  # segundos entre eventos simulados
 HOST = os.environ.get("HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", "5000"))

@@ -22,6 +22,7 @@ import com.sanmateo.sentinel.ui.screens.LoginScreen
 import com.sanmateo.sentinel.ui.screens.PortalScreen
 import com.sanmateo.sentinel.ui.screens.SettingsScreen
 import com.sanmateo.sentinel.ui.screens.WapSimulatorScreen
+import com.sanmateo.sentinel.ui.screens.Web2Screen
 import kotlinx.coroutines.delay
 
 /** Rutas de navegación de la app. */
@@ -33,6 +34,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val PORTAL = "portal"
     const val WAP = "wap"
+    const val WEB2 = "web2"
     fun detail(id: Int) = "detail/$id"
 }
 
@@ -113,7 +115,8 @@ fun SentinelRoot(vm: SentinelViewModel) {
                     onBack = { nav.popBackStack() },
                     onLogout = { logout(nav, vm) },
                     onOpenPortal = { nav.navigate(Routes.PORTAL) },
-                    onOpenWap = { nav.navigate(Routes.WAP) }
+                    onOpenWap = { nav.navigate(Routes.WAP) },
+                    onOpenWeb2 = { nav.navigate(Routes.WEB2) }
                 )
             }
 
@@ -123,6 +126,10 @@ fun SentinelRoot(vm: SentinelViewModel) {
 
             composable(Routes.WAP) {
                 WapSimulatorScreen(onBack = { nav.popBackStack() })
+            }
+
+            composable(Routes.WEB2) {
+                Web2Screen(onBack = { nav.popBackStack() })
             }
         }
     }
@@ -142,6 +149,6 @@ private fun logout(nav: NavHostController, vm: SentinelViewModel) {
 
 private fun expireSession(nav: NavHostController, vm: SentinelViewModel) {
     vm.logout()
-    vm.message("Tu sesión expiró (dura 10 minutos). Inicia sesión de nuevo.")
+    vm.message("Tu sesión expiró. Inicia sesión de nuevo.")
     goToLogin(nav)
 }

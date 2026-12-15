@@ -65,7 +65,8 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onLogout: () -> Unit,
     onOpenPortal: () -> Unit,
-    onOpenWap: () -> Unit
+    onOpenWap: () -> Unit,
+    onOpenWeb2: () -> Unit
 ) {
     val isAdmin = PrefsManager.isAdmin
     val role = stringResource(if (isAdmin) R.string.role_admin else R.string.role_analyst)
@@ -164,6 +165,9 @@ fun SettingsScreen(
                     }
                     OutlinedButton(onClick = onOpenWap, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.open_wap))
+                    }
+                    OutlinedButton(onClick = onOpenWeb2, modifier = Modifier.fillMaxWidth()) {
+                        Text("Catálogo Web 2.0 (estilos + puente)")
                     }
                 }
             }

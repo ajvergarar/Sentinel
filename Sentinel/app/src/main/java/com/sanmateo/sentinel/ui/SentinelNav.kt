@@ -22,6 +22,7 @@ import com.sanmateo.sentinel.ui.screens.LoginScreen
 import com.sanmateo.sentinel.ui.screens.PortalScreen
 import com.sanmateo.sentinel.ui.screens.SettingsScreen
 import com.sanmateo.sentinel.ui.screens.WapSimulatorScreen
+import com.sanmateo.sentinel.ui.screens.CierreScreen
 import com.sanmateo.sentinel.ui.screens.Web2Screen
 import kotlinx.coroutines.delay
 
@@ -35,6 +36,7 @@ object Routes {
     const val PORTAL = "portal"
     const val WAP = "wap"
     const val WEB2 = "web2"
+    const val CIERRE = "cierre"
     fun detail(id: Int) = "detail/$id"
 }
 
@@ -116,7 +118,8 @@ fun SentinelRoot(vm: SentinelViewModel) {
                     onLogout = { logout(nav, vm) },
                     onOpenPortal = { nav.navigate(Routes.PORTAL) },
                     onOpenWap = { nav.navigate(Routes.WAP) },
-                    onOpenWeb2 = { nav.navigate(Routes.WEB2) }
+                    onOpenWeb2 = { nav.navigate(Routes.WEB2) },
+                    onOpenCierre = { nav.navigate(Routes.CIERRE) }
                 )
             }
 
@@ -130,6 +133,10 @@ fun SentinelRoot(vm: SentinelViewModel) {
 
             composable(Routes.WEB2) {
                 Web2Screen(onBack = { nav.popBackStack() })
+            }
+
+            composable(Routes.CIERRE) {
+                CierreScreen(onBack = { nav.popBackStack() })
             }
         }
     }

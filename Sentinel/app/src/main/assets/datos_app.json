@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nombre": "Escaneo de puertos",
+    "severidad": "Medio",
+    "estado": "ABIERTO",
+    "fecha": "2026-12-10",
+    "riesgo": 40
+  },
+  {
+    "id": 2,
+    "nombre": "Fuerza bruta SSH",
+    "severidad": "Alto",
+    "estado": "RESUELTO",
+    "fecha": "2026-12-11",
+    "riesgo": 70
+  },
+  {
+    "id": 3,
+    "nombre": "Comunicación con servidor C2",
+    "severidad": "Crítico",
+    "estado": "ABIERTO",
+    "fecha": "2026-12-12",
+    "riesgo": 95
+  }
+]

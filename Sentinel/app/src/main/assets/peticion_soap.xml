@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Petición SOAP 1.1 al servicio EventosService (Apache AXIS / JWS).
+     Endpoint: http://localhost:8080/axis/EventosService.jws
+     Contrato WSDL: http://localhost:8080/axis/EventosService.jws?wsdl -->
+<soap:Envelope
+    xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:sen="http://sentinel.sanmateo.edu.co/soc">
+  <soap:Header>
+    <sen:sesion>
+      <sen:token>SENTINEL-TOKEN-DE-SESION-1234</sen:token>
+    </sen:sesion>
+  </soap:Header>
+  <soap:Body>
+    <sen:consultarEventos>
+      <sen:estado>ABIERTO</sen:estado>
+      <sen:severidadMinima>Medio</sen:severidadMinima>
+    </sen:consultarEventos>
+  </soap:Body>
+</soap:Envelope>

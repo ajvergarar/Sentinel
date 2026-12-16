@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<registros>
+  <registro>
+    <id>1</id>
+    <nombre>Escaneo de puertos</nombre>
+    <severidad>Medio</severidad>
+    <estado>ABIERTO</estado>
+    <fecha>2026-12-10</fecha>
+    <riesgo>40</riesgo>
+  </registro>
+  <registro>
+    <id>2</id>
+    <nombre>Fuerza bruta SSH</nombre>
+    <severidad>Alto</severidad>
+    <estado>RESUELTO</estado>
+    <fecha>2026-12-11</fecha>
+    <riesgo>70</riesgo>
+  </registro>
+  <registro>
+    <id>3</id>
+    <nombre>Comunicación con servidor C2</nombre>
+    <severidad>Crítico</severidad>
+    <estado>ABIERTO</estado>
+    <fecha>2026-12-12</fecha>
+    <riesgo>95</riesgo>
+  </registro>
+</registros>
